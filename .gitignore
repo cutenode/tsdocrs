@@ -6,6 +6,8 @@
 .claude/
 /node_modules
 /npm/tsdocrs/pkg
+# tools/build-npm.sh copies it from the root.
+/npm/tsdocrs/LICENSE
 /fuzz/target
 /fuzz/corpus
 /fuzz/artifacts

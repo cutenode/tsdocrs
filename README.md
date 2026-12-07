@@ -66,7 +66,7 @@ It times parsing, and parsing and emitting TSDoc again, of three corpora of real
 
 ```sh
 tools/check.sh                      # everything CI checks
-tools/build-npm.sh                  # the npm package, into npm/tsdocrs/pkg
+tools/build-npm.sh                  # the npm package, into npm/tsdocrs/pkg, with the LICENSE
 npm run bench [-- --live]           # the benchmarks and accuracy, into target/bench/report.md
 tools/bench/corpus.sh               # remake bench/corpus/ from its pinned sources
 tools/upstream/vendor.sh [COMMIT [OUT]]   # re-vendor TSDoc's suite, into tests/upstream or OUT
