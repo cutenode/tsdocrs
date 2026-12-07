@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Formatting, clippy (with and without default features, and the npm package for
-# wasm32-unknown-unknown when that's installed), rustdoc, the npm config's hardening, and the linters below where they're installed.
+# wasm32-unknown-unknown when that's installed), a build check of fuzz/, rustdoc, the npm config's
+# hardening, and the linters below where they're installed.
 # CI's lint check. CI's Linux lint job installs them all and sets REQUIRE_LINTERS=true, so there a
 # missing one fails instead of being skipped.
 set -euo pipefail
@@ -46,6 +47,8 @@ for manifest in Cargo.toml npm/tsdocrs/Cargo.toml fuzz/Cargo.toml; do
 	cargo fmt --check --manifest-path "$manifest"
 done
 cargo clippy --all-targets -- -D warnings
+# fuzz/ builds only in scheduled.yml's weekly run otherwise, so a break there would wait for it.
+cargo check --locked --manifest-path fuzz/Cargo.toml
 # Without config-file, the library that reads no files, as npm/tsdocrs builds it. The tests load
 # tsdoc.json files.
 cargo clippy --lib --no-default-features -- -D warnings

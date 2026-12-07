@@ -5,6 +5,8 @@
 // Each test target uses only some of this.
 #![allow(dead_code)]
 
+// Test targets only: fuzz/'s differential target includes this module too, and it has no hegel.
+#[cfg(test)]
 pub mod generate;
 
 use std::fs;
