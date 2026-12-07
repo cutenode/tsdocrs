@@ -42,7 +42,7 @@ serde_json = { version = "1.0.157", optional = true }
 [dev-dependencies]
 automod = "1.0.17"
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
-hegeltest = { version = "=0.52.0", features = ["static-engine"] }
+hegeltest = { version = "=0.54.2", features = ["static-engine"] }
 inventory = "0.3.25"
 libtest-mimic = "0.8.2"
 regex = "1.13.1"
