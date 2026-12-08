@@ -1,3 +1,7 @@
 # lychee: tools/lint.sh checks the local links and anchors, and scheduled.yml the rest weekly.
 include_fragments = "full"
 extensions = ["md"]
+
+# npmjs.com answers GitHub's runners with a Cloudflare challenge (403), though the same request from
+# a home connection gets a 200, so a check from CI can't tell a live package page from a dead one.
+exclude = ['^https://www\.npmjs\.com/']
