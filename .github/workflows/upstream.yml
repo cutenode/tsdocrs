@@ -77,9 +77,6 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
       - run: rustup toolchain install
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
-        with:
-          tool: cargo-nextest@0.9.149
       # Fails with Jest's output when upstream's own suite fails at that commit.
       - run: tools/upstream/vendor.sh "$LATEST"
       # A commit that changes upstream's source and none of its tests or snapshots only moves
@@ -97,21 +94,20 @@ jobs:
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      # The harness on the new suite, as libtest's JSON. nextest exits 100 when the run finished with
-      # failing tests, which the pull request reports. Anything else, like a build failure, fails
-      # here.
+      # The harness on the new suite, as libtest-mimic's JSON lines. nextest's libtest JSON writes
+      # test names without escaping them, and upstream's have quotes in them. The harness exits 101
+      # when tests fail, which the pull request reports, as cargo does when the build fails, so the
+      # build runs first, and a run that ends without its summary line fails here too.
       - if: ${{ steps.changed.outputs.changed == 'true' }}
         run: |
+          cargo test --locked --test upstream --no-run
           status=0
-          cargo nextest run --locked --test upstream --no-fail-fast --message-format libtest-json-plus \
-            > "$RUNNER_TEMP/upstream.jsonl" || status=$?
-          if [[ $status != 0 && $status != 100 ]]; then
-            echo "::error::cargo nextest exited $status"
-            exit "$status"
+          cargo test --locked --test upstream -- --format json > "$RUNNER_TEMP/upstream.jsonl" || status=$?
+          if [[ $status != 0 && $status != 101 ]] ||
+            ! jq -e 'select(.type == "suite" and .event != "started")' "$RUNNER_TEMP/upstream.jsonl" >/dev/null; then
+            echo "::error::the upstream harness exited $status without finishing its run"
+            exit 1
           fi
-        env:
-          # nextest's libtest JSON output is still behind this.
-          NEXTEST_EXPERIMENTAL_LIBTEST_JSON: 1
       # What `pr` takes: the files vendor.sh writes, and the body.
       - if: ${{ steps.changed.outputs.changed == 'true' }}
         run: |
@@ -140,14 +136,11 @@ jobs:
             if (( failed > 0 )); then
               echo
               echo "## Failing tests"
-              # The first 50, under the body's size limit, each with the first lines of its error:
-              # what libtest-mimic prints between `---- <name> ----` and its closing `failures:` list.
+              # The first 50, under the body's size limit, each with the first lines of its error,
+              # which libtest-mimic's JSON gives as `Error: "<message>"`.
               tests failed | jq -r '.[:50][] |
-                (.stdout // "" | split("\n")) as $lines |
-                ([$lines | to_entries[] | select(.value | startswith("---- ")) | .key][0]) as $start |
-                (if $start == null then $lines else $lines[$start + 1:] end) as $rest |
-                ([$rest | to_entries[] | select(.value == "failures:") | .key][0] // ($rest | length)) as $end |
-                "\n### `\(.name | sub("^[^$]*\\$"; ""))`\n\n```\n\($rest[:$end] | map(select(. != "")) | .[:8] | join("\n"))\n```"'
+                (.stdout // "" | ltrimstr("Error: \"") | rtrimstr("\"\n") | split("\n")) as $lines |
+                "\n### `\(.name)`\n\n```\n\($lines | map(select(. != "")) | .[:8] | join("\n"))\n```"'
               if (( failed > 50 )); then
                 echo
                 echo "And $((failed - 50)) more."
