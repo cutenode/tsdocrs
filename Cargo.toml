@@ -2,7 +2,7 @@
 name = "tsdocrs"
 version = "0.2.1"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 description = "A TSDoc parser: a port of @microsoft/tsdoc that gives the same tree and messages"
 license = "MIT"
 readme = "README.md"
@@ -35,7 +35,7 @@ ignored-paths = ["tests/props/*.rs", "tests/upstream/ports/*.rs"]
 dunce = { version = "1.0.5", optional = true }
 indexmap = { version = "2.14.2", features = ["serde"] }
 json-strip-comments = { version = "3.1.2", optional = true }
-oxc_resolver = { version = "11.23.0", optional = true }
+oxc_resolver = { version = "11.25.0", optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.157", optional = true }
 
