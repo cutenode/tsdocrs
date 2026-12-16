@@ -64,3 +64,43 @@ jobs:
           name: bench-report
           path: target/bench/report.*
           if-no-files-found: error
+
+  # On main, the accuracy numbers, committed to the stats-data branch as conformance.json, which
+  # cutenode.io's stats read. The branch's history is the trend. A job of its own, so bench, which
+  # runs TSDoc's suite and the npm packages it installs, keeps its read-only token. A night whose
+  # suite didn't run (`accuracy.error`) commits nothing.
+  stats-data:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    needs: bench
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One at a time, with ci.yml's, so two runs never race to the branch.
+    concurrency:
+      group: stats-data
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bench-report
+          path: ${{ runner.temp }}/bench
+      - id: accuracy
+        run: |
+          mkdir stats-data
+          if jq -e '.accuracy.tests' "$RUNNER_TEMP/bench/report.json" > /dev/null; then
+            jq '.accuracy' "$RUNNER_TEMP/bench/report.json" > stats-data/conformance.json
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: ${{ steps.accuracy.outputs.ran == 'true' }}
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          branch: stats-data
+          folder: stats-data
+          # Keeps the files a later run doesn't write, like ci.yml's coverage-summary.json.
+          clean: false
+          force: false
+          commit-message: conformance for ${{ github.sha }}
