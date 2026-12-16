@@ -1,0 +1,75 @@
+{
+  "commit": "b314616a1ac607fab11b5197992550d47b49c76e",
+  "date": "2026-11-19T14:09:43-08:00",
+  "pinned": {
+    "commit": "87457daa029f68ad955422a6ae3f7ce2be59fc11",
+    "date": "2026-09-29T11:29:12-07:00"
+  },
+  "tests": {
+    "passed": 265,
+    "total": 279
+  },
+  "snapshots": {
+    "matched": 208,
+    "total": 212
+  },
+  "allowlist": 0,
+  "failures": [
+    {
+      "name": "tsdoc/src/emitters/__tests__/TSDocEmitter.test.ts::02b Round-trip @example title above a code sample",
+      "reason": "inline snapshot: snapshot differs at line 6:"
+    },
+    {
+      "name": "tsdoc/src/emitters/__tests__/TSDocEmitter.test.ts::02c Round-trip @example title with no body",
+      "reason": "inline snapshot: snapshot differs at line 8:"
+    },
+    {
+      "name": "tsdoc/src/emitters/__tests__/TSDocEmitter.test.ts::02d Round-trip @example title with inline markup",
+      "reason": "inline snapshot: snapshot differs at line 6:"
+    },
+    {
+      "name": "tsdoc/src/emitters/__tests__/TSDocEmitter.test.ts::02e Round-trip @example title followed by a modifier tag",
+      "reason": "inline snapshot: snapshot differs at line 6:"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title above a code sample",
+      "reason": "nothing here checks expect().toBeDefined, expect().toEqual, expect().toEqual: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title only, with no body",
+      "reason": "nothing here checks expect().toBeDefined, expect().toEqual, expect().toHaveLength: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title containing an inline tag",
+      "reason": "nothing here checks expect().toBeDefined, expect().toEqual, expect().toContain: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::no title when the tag line is only whitespace",
+      "reason": "nothing here checks expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::no title when content begins on the next line",
+      "reason": "nothing here checks expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title is trimmed of surrounding whitespace",
+      "reason": "nothing here checks expect().toBeDefined, expect().toEqual: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::body separated from the title by a blank line",
+      "reason": "nothing here checks expect().toEqual, expect().toEqual, expect().toEqual: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::multiple example blocks each expose their own title and body",
+      "reason": "nothing here checks expect().toHaveLength, expect().toEqual, expect().toContain, expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::body prose on the next line is re-wrapped into a paragraph",
+      "reason": "nothing here checks expect().toEqual, expect().toEqual, expect().toEqual: add a port to tests/upstream/ports/"
+    },
+    {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title with an inline tag that spans multiple lines",
+      "reason": "nothing here checks expect().toEqual, expect().toEqual, expect().toEqual: add a port to tests/upstream/ports/"
+    }
+  ]
+}
