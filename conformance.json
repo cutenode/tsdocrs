@@ -44,16 +44,16 @@
       "reason": "nothing here checks expect().toBeDefined, expect().toEqual, expect().toContain: add a port to tests/upstream/ports/"
     },
     {
+      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::no title when the tag line is only whitespace",
+      "reason": "nothing here checks expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
+    },
+    {
       "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::no title when content begins on the next line",
       "reason": "nothing here checks expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
     },
     {
       "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::title is trimmed of surrounding whitespace",
       "reason": "nothing here checks expect().toBeDefined, expect().toEqual: add a port to tests/upstream/ports/"
-    },
-    {
-      "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::no title when the tag line is only whitespace",
-      "reason": "nothing here checks expect().toBeUndefined, expect().toContain: add a port to tests/upstream/ports/"
     },
     {
       "name": "tsdoc/src/parser/__tests__/DocBlockTitle.test.ts::body prose on the next line is re-wrapped into a paragraph",
